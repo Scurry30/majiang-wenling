@@ -74,5 +74,14 @@ const waits2 = tingpai(hand_joker, J);
 t('带财神时听牌变宽', waits2.length > 3, true);
 console.log(`   （听 ${waits2.length} 种：${waits2.join(' ')}）`);
 
+/* 12. 财神补在顺子的低端（8筒9筒 + 财神当7筒） */
+const j4  = 'z4';
+const low = parse('m345 p234 p55 p89 s45 z4');
+t('低端：摸 3 索能胡', !!hule(low.concat(['s3']), j4, 1), true);
+t('低端：摸 6 索能胡', !!hule(low.concat(['s6']), j4, 1), true);
+t('低端：摸 7 筒能胡', !!hule(low.concat(['p7']), j4, 1), true);
+t('低端：听牌 3索 / 6索 / 7筒 / 财神',
+  tingpai(low, j4, 1).sort().join(','), 'p7,s3,s6,z4');
+
 console.log(fail === 0 ? '\n✓ 全部通过' : `\n✗ ${fail} 项失败`);
 process.exitCode = fail ? 1 : 0;
